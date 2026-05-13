@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('sua-imagem.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Mantém o fundo parado ao rolar */
+  min-height: 100vh;
+}
+
+.head .title {
+    display: flex;
+    justify-content: center; 
+    align-items: center;    
+    height: 150px; 
+}
+
+.head .title h1 {
+    font-size: 80px;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.2);
+}
+
+#bubble-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Estava -1, mude para 1 */
+    pointer-events: none; 
+}
+
+.bubble {
+    position: absolute;
+    bottom: -50px; 
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: moveUp linear infinite;
+}
+
+@keyframes moveUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.aquario-container {
+    position: relative;
+    width: 100vw;
+    height: 70vh;
+}
+
+.peixe {
+    position: absolute;
+    z-index: 10;
+    transition: left linear, top linear, transform 0.5s;
+}
+
+/* Tamanhos */
+.peixe-laranja { width: 150px; }
+.peixe-azul { width: 120px; }
+.peixe-pequeno { width: 60px; }
+.peixe-tiny { width: 40px; }
+.peixe-laranja-claro { width: 110px; }
+.peixe-camarao { width: 50px; }
+.peixe-mario { width: 80px; }
+
+/* ESTILO DA KOKOMI */
+.peixe-kokomi { 
+    width: 120px; 
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.fundo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Mantém no fundo de tudo */
+    pointer-events: none;
+    object-fit: cover; /* Adicional: ajuda a imagem a preencher a tela sem deformar */
+}
